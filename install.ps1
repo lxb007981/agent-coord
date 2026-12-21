@@ -25,7 +25,7 @@ function Find-CoordKey {
 }
 
 if (-not (Test-Path -LiteralPath $PoolPath)) {
-    throw "pool.json not found. Copy pool.example.json to pool.json and fill in your hosts."
+    throw "pool.json not found. Fill in your hosts in pool.json."
 }
 
 $Key = Find-CoordKey
@@ -48,7 +48,7 @@ function Invoke-Remote([string]$TargetHost, [string]$Command) {
 
 Invoke-Remote $Entry "mkdir -p $Dest"
 & scp -i $Key -o BatchMode=yes -o ConnectTimeout=15 -o StrictHostKeyChecking=accept-new `
-    "$Root\coord.py" "$Root\pool.json" "$Root\RULES.md" "$Root\README.md" "$Root\使用说明.md" `
+    "$Root\coord.py" "$Root\pool.json" "$Root\RULES.md" "$Root\README.md" `
     "${User}@${Entry}:${Dest}/"
 if ($LASTEXITCODE -ne 0) {
     throw "scp failed: $LASTEXITCODE"
