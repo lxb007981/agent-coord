@@ -1790,10 +1790,10 @@ def token_digest(token: str) -> str:
 def require_admin(home: str, args) -> tuple[dict, str]:
     admin = read_json(admin_file(home))
     if not admin or not admin.get("token_sha256"):
-        raise SystemExit("还没有管理员。在你自己的电脑上执行 coord.ps1 admin init --owner <工号>")
+        raise SystemExit("还没有管理员。先执行 python3 coord.py admin init --owner <工号>")
     token = (os.environ.get("COORD_ADMIN_TOKEN") or "").strip()
     if not token:
-        raise SystemExit("缺少管理员令牌。令牌只放在本机 admin.token，不要写进共享盘或规则。")
+        raise SystemExit("缺少管理员令牌。把令牌放在本机 COORD_ADMIN_TOKEN，不要写进共享盘或规则。")
     stored = str(admin.get("token_sha256") or "")
     digest = token_digest(token)
     if len(digest) != len(stored) or not hmac.compare_digest(digest, stored):
@@ -1893,7 +1893,7 @@ def do_admin_init(home: str, pool: dict, args) -> int:
     with with_lock(home, pool):
         atomic_write(path, row)
         append_event(home, "admin_init", owner=owner, rotate=bool(existing))
-    # One line, so the Windows client can store it and keep it off the share.
+    # One line, so the caller can keep the token off the share.
     print(f"ADMIN_TOKEN {token}")
     emit({"kind": "admin_init", "message": f"ADMIN_READY {owner}", "owner": owner}, args.json)
     return 0
