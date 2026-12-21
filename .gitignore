@@ -1,0 +1,12 @@
+admin.token
+pool.json
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local diagnostics and live snapshots from a specific site.
+_live/
+_live12/
+_*.py
+_*.sh
+_*.json

@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "heartbeat_sec": 120,
+  "grace_sec": 900,
+  "observe_ttl_sec": 180,
+  "lock_stale_sec": 45,
+  "lock_wait_sec": 30,
+  "agent_ttl_sec": 1800,
+  "fairness_cap_sec": 21600,
+  "short_backfill_hours": 2,
+  "max_hours": 168,
+  "hosts": [
+    {
+      "id": "node-a",
+      "frozen": false,
+      "ssh": "10.0.0.11",
+      "node_ip": "192.168.10.11",
+      "user": "root",
+      "npus": 8,
+      "model": "Ascend950DT"
+    },
+    {
+      "id": "node-b",
+      "frozen": false,
+      "ssh": "10.0.0.12",
+      "node_ip": "192.168.10.12",
+      "user": "root",
+      "npus": 8,
+      "model": "Ascend950DT"
+    }
+  ]
+}
