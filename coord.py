@@ -35,7 +35,7 @@ import time
 from datetime import datetime, timedelta, timezone
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-DEFAULT_HOME = os.environ.get("COORD_HOME", "/mnt/share/agent-coord")
+DEFAULT_HOME = os.environ.get("COORD_HOME", SCRIPT_DIR)
 
 DIRS = (
     "agents",

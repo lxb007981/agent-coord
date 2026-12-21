@@ -24,7 +24,11 @@ function Find-CoordKey {
     exit 1
 }
 $Key = Find-CoordKey
-$CoordHome = if ($env:COORD_HOME) { $env:COORD_HOME } else { "/mnt/share/agent-coord" }
+if (-not $env:COORD_HOME) {
+    Write-Error "Set COORD_HOME to <管理目录>/agent-coord on the shared disk."
+    exit 1
+}
+$CoordHome = $env:COORD_HOME
 $RemotePy = "python3 $CoordHome/coord.py"
 $PoolPath = Join-Path (Split-Path -Parent $PSScriptRoot) "pool.json"
 $SshUser = if ($env:COORD_SSH_USER) { $env:COORD_SSH_USER } else { "root" }

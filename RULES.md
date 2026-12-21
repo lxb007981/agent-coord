@@ -8,11 +8,11 @@
 
 领到的机器以租约顺序为准，写在 `SSH_HOSTS` 和 `NODE_IPS` 里，两者一一对应。第一台是 Ray 主节点：`RAY_HEAD` 是它的 `node_ip`，`RAY_HEAD_SSH` 是登录地址。其余是从节点，在 `RAY_WORKERS` 和 `RAY_WORKER_SSH` 里，顺序同样对应。这些值会打印出来，`run` 启动的命令也能从同名环境变量读到。先登录主节点启动 head，Ray 地址用 `RAY_HEAD`；再登录各从节点加入这个地址。不要另选主节点。`node_ip` 给 Ray / HCCL，`ssh` 只用来登录。
 
-在挂了 `/mnt/share` 的机器上执行：
+在挂了共享盘的机器上执行：
 
 ```bash
-python3 /mnt/share/agent-coord/coord.py status
-python3 /mnt/share/agent-coord/coord.py hello --owner <账号> --purpose "<在做什么>"
-python3 /mnt/share/agent-coord/coord.py run --owner <账号> --purpose "<在做什么>" --nodes <台数> --hours <小时> -- <命令>
-python3 /mnt/share/agent-coord/coord.py release --owner <账号> --lease <租约号>
+python3 <管理目录>/agent-coord/coord.py status
+python3 <管理目录>/agent-coord/coord.py hello --owner <账号> --purpose "<在做什么>"
+python3 <管理目录>/agent-coord/coord.py run --owner <账号> --purpose "<在做什么>" --nodes <台数> --hours <小时> -- <命令>
+python3 <管理目录>/agent-coord/coord.py release --owner <账号> --lease <租约号>
 ```
