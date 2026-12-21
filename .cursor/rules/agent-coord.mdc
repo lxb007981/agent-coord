@@ -1,6 +1,0 @@
----
-description: 共享机器先读协调规则
-alwaysApply: true
----
-
-用共享机器前，先读 <管理目录>/agent-coord/RULES.md 并遵守。
